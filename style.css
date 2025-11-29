@@ -1,0 +1,367 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #1e88e5, #0d1117);
+  color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode */
+body.light-mode {
+  background: radial-gradient(circle at top, #64b5f6, #e3f2fd);
+  color: #1a1a1a;
+}
+
+/* Header controls */
+.header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Dark mode toggle button */
+.dark-mode-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f5f5f5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.light-mode .dark-mode-btn {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #1a1a1a;
+}
+
+.dark-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+body.light-mode .dark-mode-btn:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* App container */
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(13, 17, 23, 0.95);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.light-mode .app-container {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Deck title */
+.deck-title {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  letter-spacing: 0.03em;
+}
+
+/* Stats bar */
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+  color: #c9d1d9;
+  transition: color 0.3s ease;
+}
+
+body.light-mode .stats-bar {
+  color: #424242;
+}
+
+/* Card container */
+.card-container {
+  perspective: 1200px;
+  margin-bottom: 18px;
+}
+
+/* Flashcard and 3D flip effect */
+.flashcard {
+  width: 100%;
+  height: 230px;
+  position: relative;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+/* Class added when flipped (front/back swap) */
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card faces */
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, #1976d2, #26c6da);
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, #43a047, #66bb6a);
+  transform: rotateY(180deg);
+}
+
+/* Question/answer text */
+.flashcard-face h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.flashcard-face p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Controls row */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Secondary controls (Show Answer) */
+.controls.secondary {
+  margin-top: 8px;
+}
+
+/* Scoring controls */
+.controls.scoring {
+  margin-top: 16px;
+}
+
+/* Buttons base style */
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease,
+    color 0.12s ease;
+  font-weight: 500;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background: #30363d;
+  color: #f0f6fc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.nav-btn:hover {
+  background: #3b82f6;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.55);
+}
+
+/* Show Answer button */
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #3b82f6;
+  color: #3b82f6;
+}
+
+.secondary-btn.toggled {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.secondary-btn:hover {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Scoring buttons */
+.score-btn {
+  min-width: 120px;
+}
+
+.score-btn.knew {
+  background: #16a34a;
+  color: #e5f9ed;
+}
+
+.score-btn.knew:hover {
+  background: #22c55e;
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.55);
+  transform: translateY(-1px);
+}
+
+.score-btn.didnt {
+  background: #b91c1c;
+  color: #fee2e2;
+}
+
+.score-btn.didnt:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Status message */
+.status-message {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #9ca3af;
+}
+
+/* Disabled state for buttons */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Results Screen */
+.results-screen {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  border-radius: 16px;
+  background: rgba(13, 17, 23, 0.95);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.light-mode .results-screen {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.results-screen.hidden {
+  display: none;
+}
+
+.results-title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #f5f5f5;
+  transition: color 0.3s ease;
+}
+
+body.light-mode .results-title {
+  color: #1a1a1a;
+}
+
+.final-score {
+  margin-bottom: 40px;
+}
+
+.score-display-large {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #3b82f6;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+body.light-mode .score-display-large {
+  color: #1976d2;
+}
+
+.score-percentage {
+  font-size: 1.5rem;
+  color: #9ca3af;
+  transition: color 0.3s ease;
+}
+
+body.light-mode .score-percentage {
+  color: #616161;
+}
+
+.try-again-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  min-width: 180px;
+}
+
+.try-again-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .flashcard {
+    height: 260px;
+  }
+
+  .deck-title {
+    font-size: 1.5rem;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+
+  .results-title {
+    font-size: 2rem;
+  }
+
+  .score-display-large {
+    font-size: 3rem;
+  }
+}
+
+

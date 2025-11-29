@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Machine Learning Flashcards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="header-controls">
+      <h1 class="deck-title">Machine Learning Basics - Flashcards</h1>
+      <button id="dark-mode-toggle" class="dark-mode-btn" title="Toggle Dark Mode">🌙</button>
+    </div>
+
+    <div class="stats-bar">
+      <div>Card: <span id="card-position">1</span>/<span id="card-total">0</span></div>
+      <div>
+        Score: <span id="score-display">0</span>/<span id="card-total-score">0</span>
+      </div>
+    </div>
+
+    <div class="card-container">
+      <div id="flashcard" class="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <h2>Question</h2>
+            <p id="question-text"></p>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <h2>Answer</h2>
+            <p id="answer-text"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn" class="nav-btn">Previous</button>
+      <button id="next-btn" class="nav-btn">Next</button>
+    </div>
+
+    <div class="controls secondary">
+      <button id="toggle-answer-btn" class="secondary-btn">Show Answer</button>
+    </div>
+
+    <div class="controls scoring">
+      <button id="knew-btn" class="score-btn knew">I knew it ✅</button>
+      <button id="didnt-btn" class="score-btn didnt">I didn't ❌</button>
+    </div>
+
+    <div id="status-message" class="status-message"></div>
+  </div>
+
+  <!-- Results Screen (hidden initially) -->
+  <div id="results-screen" class="results-screen hidden">
+    <h1 class="results-title">Quiz Complete! 🎉</h1>
+    <div class="final-score">
+      <div class="score-display-large">
+        <span id="final-score-value">0</span>/<span id="final-total-value">0</span>
+      </div>
+      <p class="score-percentage" id="score-percentage">0%</p>
+    </div>
+    <button id="try-again-btn" class="try-again-btn">Try Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
